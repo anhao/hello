@@ -10,11 +10,13 @@ export async function GET({ params, site }: APIContext) {
   return rss({
     title: "安好 anhao",
     description: lang === "en" ? "Notes by anhao" : "安好的文章",
-    site: site!,
+    site: new URL(lang === "en" ? "/en/blog/" : "/blog/", site),
+    customData: `<language>${lang === "en" ? "en" : "zh-CN"}</language>`,
     items: posts.map((p) => ({
       title: p.data.title,
       description: p.data.description,
-      link: (lang === "en" ? "/en/" : "/") + "blog/" + p.id.slice(3) + "/",
+      pubDate: new Date(p.data.published),
+      link: new URL((lang === "en" ? "/en/" : "/") + "blog/" + p.id.slice(3) + "/", site).href,
     })),
   });
 }

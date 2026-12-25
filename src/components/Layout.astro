@@ -3,14 +3,8 @@ import { getImage } from "astro:assets";
 import duo from "../duo.png";
 import { Moon, Sun, ArrowUp } from "@lucide/astro";
 import "../styles/site.css";
-interface Props {
-  en: boolean;
-  title: string;
-  desc: string;
-  path: string;
-  paired: boolean;
-}
-const { en, title, desc, path, paired } = Astro.props;
+import Seo, { type Props } from "./Seo.astro";
+const { en, path, paired } = Astro.props;
 const base = en ? "/en/" : "/";
 const alt = (en ? "/" : "/en/") + (paired ? path : "blog/");
 const nav = [
@@ -18,7 +12,12 @@ const nav = [
   ["blog/", en ? "Blog" : "博客"],
   ["about/", en ? "About" : "关于"],
 ];
-const art = await getImage({ src: duo, width: 1280, format: "webp", quality: 88 });
+const art = await getImage({
+  src: duo,
+  width: path === "" ? 1280 : path === "about/" ? 520 : 256,
+  format: "webp",
+  quality: 88,
+});
 ---
 
 <!doctype html>
@@ -26,16 +25,8 @@ const art = await getImage({ src: duo, width: 1280, format: "webp", quality: 88 
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · {en?'anhao':'安好 anhao'}</title>
-    <meta name="description" content={desc} />
+    <Seo {...Astro.props} />
     <link rel="icon" href="/a.svg" />
-    <link rel="canonical" href={new URL(base + path, Astro.site)} />
-    {paired && (
-      <>
-        <link rel="alternate" hreflang="zh-CN" href={new URL("/" + path, Astro.site)} />
-        <link rel="alternate" hreflang="en" href={new URL("/en/" + path, Astro.site)} />
-      </>
-    )}
     <link rel="alternate" type="application/rss+xml" title="anhao" href={base + "rss.xml"} />
     <link rel="preload" as="image" href={art.src} />
     <script is:inline>

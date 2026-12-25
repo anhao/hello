@@ -6,6 +6,7 @@
   },
   "url": "https://clipsay.anhao.app/",
   "image": "/clip.webp",
+  "imageAlt": {"zh": "剪说 ClipSay 的影视解说剪辑工作台", "en": "Film narration and editing workspace in ClipSay"},
   "color": "#ffdbb7",
   "order": 2,
   "featured": true

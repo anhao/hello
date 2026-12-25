@@ -6,10 +6,14 @@
 
 ## 编辑内容
 
-- 复制 src/content/products 中的 JSON，提供中英文、产品链接、截图和封面背景色。截图放在 public，order 越小越靠前，featured 为 true 才进入首页。demo 是可选的额外链接。
-- 在 src/content/blog/zh 和 en 写 Markdown 或 MDX。同名文件互为译文。frontmatter 包含 title、description 和 order，文章按 order 降序排列。缺译时语言切换跳转对应语言的博客列表。现有两篇是基于公开产品说明写的示例稿，请在发布前审阅。构建会包含这里的全部文章和两种语言的 RSS。
+- 复制 src/content/products 中的 JSON，提供中英文、产品链接、截图和封面背景色。截图放在 public，order 越小越靠前，featured 为 true 才进入首页。demo 是可选的额外链接。建议在 imageAlt 中用中英文描述截图内容。
+- 在 src/content/blog/zh 和 en 写 Markdown 或 MDX。同名文件互为译文。frontmatter 包含 title、description、published 和 order，文章按 order 降序排列。published 使用首次发布时间，需带时区，如 `"2026-12-25T07:03:58Z"`。可选的 product 填产品 JSON 的文件名（不含扩展名），如 `clip`。关联后文章会用产品图作分享预览，产品卡片会链接到排序最靠前的相关教程。缺译时语言切换跳转对应语言的博客列表。现有两篇是基于公开产品说明写的示例稿，请在发布前审阅。构建会包含这里的全部文章和两种语言的 RSS。
 - src/duo.png 是参考头像生成的透明双角色图，左半为人物，右半为猫。src/components/Hero.astro 包含手写签名和首屏文案，src/styles/site.css 管理主题、动效和响应式布局。src/interactions.ts 管理交互。
 - 产品封面取自 [角色卡预览](https://github.com/anhao/ai-pose-gallery-zh/blob/main/docs/characters.jpg) 和 [剪说工作台](https://clipsay.anhao.app/clipsay-workspace.webp)。
+
+## 搜索和分享
+
+在 `src/components/Seo.astro` 编辑中英文页面标题、摘要和结构化数据。文章的标题和摘要直接使用正文文件中的字段，需为每篇文章单独撰写。默认中文，只有存在对应译文时才会添加语言替代链接。站点地图由 Astro 构建生成，可在搜索引擎站长平台提交 [sitemap-index.xml](https://anhao.app/sitemap-index.xml)。
 
 ## Cloudflare
 

@@ -1,5 +1,5 @@
 import { z } from "astro/zod";
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 
 const label = z.object({ zh: z.string(), en: z.string() });
@@ -11,6 +11,7 @@ export const collections = {
       description: label,
       url: z.url(),
       image: z.string(),
+      imageAlt: label.optional(),
       color: z.string(),
       order: z.number(),
       featured: z.boolean().default(false),
@@ -19,6 +20,12 @@ export const collections = {
   }),
   blog: defineCollection({
     loader: glob({ base: "./src/content/blog", pattern: "**/*.{md,mdx}" }),
-    schema: z.object({ title: z.string(), description: z.string(), order: z.number() }),
+    schema: z.object({
+      title: z.string().min(1),
+      description: z.string().min(1),
+      published: z.iso.datetime({ offset: true }),
+      product: reference("products").optional(),
+      order: z.number(),
+    }),
   }),
 };

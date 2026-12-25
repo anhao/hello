@@ -9,7 +9,13 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     mdx(),
-    sitemap({ i18n: { defaultLocale: "zh", locales: { zh: "zh-CN", en: "en" } } }),
+    sitemap({
+      i18n: { defaultLocale: "zh", locales: { zh: "zh-CN", en: "en" } },
+      serialize(item) {
+        const zh = item.links?.find((link) => link.lang === "zh-CN");
+        return zh ? { ...item, links: [...item.links, { lang: "x-default", url: zh.url }] } : item;
+      },
+    }),
   ],
   vite: { plugins: [tailwindcss()] },
 });

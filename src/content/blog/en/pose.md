@@ -1,6 +1,8 @@
 ---
-title: How to change a pose while keeping the character
-description: Try one character sheet and two poses side by side.
+title: Consistent characters across poses in AI Pose Gallery
+description: Generate standing and seated poses from one character sheet. Compare the hair, collar and backpack straps to catch changes in the design.
+published: "2026-12-25T07:03:58Z"
+product: pose
 order: 2
 ---
 Imagine a character wearing a blue backpack. In the first frame they stand up. In the next they sit on a step. Keep the outfit fixed so you can see what the new pose changes.

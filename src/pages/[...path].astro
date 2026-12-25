@@ -44,26 +44,17 @@ const posts = (await getCollection("blog"))
 const about = en ? "About" : "关于我",
   work = en ? "Products" : "产品",
   writing = en ? "Blog" : "博客";
-const title =
-  post?.data.title ||
-  (home
-    ? en
-      ? "Products & writing"
-      : "产品与博客"
-    : page === "products"
-      ? work
-      : page === "blog"
-        ? writing
-        : about);
-const desc =
-  post?.data.description ||
-  (en
-    ? "Creative tools and notes from anhao, with a cat by his side."
-    : "安好的个人网站，分享 AI 创作工具、产品使用笔记和我的猫。");
+const Heading = home ? "h3" : "h2";
+const published =
+  post &&
+  new Date(post.data.published).toLocaleDateString(en ? "en-US" : "zh-CN", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
 const Content = post ? (await render(post)).Content : null;
 ---
 
-<Layout {en} {paired} {title} {desc} path={page ? page + "/" : ""}>
+<Layout {en} {paired} {post} {posts} {products} path={page ? page + "/" : ""}>
   {home && <Hero {en} {base} first={products[0]} post={posts[0]} />}
   {(home || page === "products") && (
     <section class="block-section">
@@ -81,27 +72,35 @@ const Content = post ? (await render(post)).Content : null;
         <h1>{work}</h1>
       )}
       <div class="grid gap-x-6 gap-y-12 md:grid-cols-2">
-        {products.map(({ data: p }) => (
-          <article class="product reveal">
-            <a href={p.url}>
-              <div class="cover" style={{ "--tint": p.color }}>
-                <img src={p.image} alt="" width="1360" height="880" />
-                <span class="pointer">
-                  <ArrowUpRight />
-                </span>
-              </div>
-              <h3>
-                {p.title[lang]} <ArrowUpRight size={17} />
-              </h3>
-            </a>
-            <p>{p.description[lang]}</p>
-            {p.demo && (
-              <a class="demo" href={p.demo}>
-                {en ? "Try the demo" : "在线体验"} ↗
+        {products.map(({ id, data: p }) => {
+          const guide = posts.find((entry) => entry.data.product?.id === id);
+          return (
+            <article class="product reveal">
+              <a href={p.url}>
+                <div class="cover" style={{ "--tint": p.color }}>
+                  <img src={p.image} alt={p.imageAlt?.[lang] ?? p.title[lang]} decoding="async" />
+                  <span class="pointer">
+                    <ArrowUpRight />
+                  </span>
+                </div>
+                <Heading class="entry-title">
+                  {p.title[lang]} <ArrowUpRight size={17} />
+                </Heading>
               </a>
-            )}
-          </article>
-        ))}
+              <p>{p.description[lang]}</p>
+              {p.demo && (
+                <a class="demo" href={p.demo}>
+                  {en ? "Try the demo" : "在线体验"} ↗
+                </a>
+              )}
+              {guide && (
+                <a class="demo" href={base + "blog/" + guide.id.slice(3) + "/"}>
+                  {en ? "Read the guide" : "使用教程"} →
+                </a>
+              )}
+            </article>
+          );
+        })}
       </div>
     </section>
   )}
@@ -124,7 +123,7 @@ const Content = post ? (await render(post)).Content : null;
         <a class="post reveal" href={base + "blog/" + p.id.slice(3) + "/"}>
           <small>{String(i + 1).padStart(2, "0")}</small>
           <div>
-            <h3>{p.data.title}</h3>
+            <Heading class="entry-title">{p.data.title}</Heading>
             <p>{p.data.description}</p>
           </div>
           <ArrowRight size={19} />
@@ -150,7 +149,7 @@ const Content = post ? (await render(post)).Content : null;
       <div class="bio flex items-center gap-6">
         <span class="avatar"></span>
         <div>
-          <h3>{en ? "Hi, I’m anhao." : "你好，我是安好。"}</h3>
+          <Heading class="entry-title">{en ? "Hi, I’m anhao." : "你好，我是安好。"}</Heading>
           <p>
             {en
               ? "I make tools for character design and video editing, and write about how to use them."
@@ -167,6 +166,12 @@ const Content = post ? (await render(post)).Content : null;
         <ArrowLeft size={16} /> {writing}
       </a>
       <h1>{post.data.title}</h1>
+      <div class="byline">
+        <a rel="author" href={base + "about/"}>
+          {en ? "anhao" : "安好"}
+        </a>
+        · <time datetime={post.data.published}>{published}</time>
+      </div>
       <Content />
     </article>
   )}

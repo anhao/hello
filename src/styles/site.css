@@ -428,7 +428,8 @@ h1 {
   margin: 65px 0 44px;
   letter-spacing: -0.04em;
 }
-h3 {
+.entry-title {
+  gap: 10px;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.55;
@@ -462,8 +463,8 @@ h3 {
 .product a:first-child {
   display: block;
 }
-.product a:hover h3,
-.post:hover h3 {
+.product a:hover .entry-title,
+.post:hover .entry-title {
   color: var(--blue);
 }
 .product a:hover img,
@@ -498,6 +499,7 @@ h3 {
   }
 }
 .demo {
+  margin-right: 16px;
   font-size: 14px;
 }
 .post {
@@ -538,7 +540,15 @@ h3 {
 }
 .reading h1 {
   font-size: clamp(30px, 4vw, 42px);
-  margin: 32px 0;
+  margin: 32px 0 10px;
+}
+.byline {
+  margin-bottom: 32px;
+  color: var(--sub);
+  font-size: 15px;
+}
+.byline a {
+  margin-right: 0.4em;
 }
 .reading h2 {
   margin: 36px 0 10px;
@@ -638,7 +648,7 @@ footer {
     font-size: 20px;
     gap: 10px;
   }
-  h3 {
+  .entry-title {
     font-size: 17px;
   }
   .post {

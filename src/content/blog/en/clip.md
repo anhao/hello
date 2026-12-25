@@ -1,6 +1,8 @@
 ---
-title: Listen to one line before cutting a scene in ClipSay
-description: Use a pause to check the timing of a reveal.
+title: How to time video cuts to voiceover in ClipSay
+description: Use a pause in a line of narration to time a scene change in ClipSay, then export the draft to Jianying Pro for finer edits.
+published: "2026-12-25T07:03:58Z"
+product: clip
 order: 1
 ---
 “He pushed the door open, but the room was empty.” Read that sentence twice. The second time, pause for half a second at the comma. The words stay the same, but the moment to reveal the empty room changes.

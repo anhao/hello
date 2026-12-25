@@ -7,6 +7,7 @@
   "url": "https://github.com/anhao/ai-pose-gallery-zh",
   "demo": "https://ai-pose-gallery.anhao.app/",
   "image": "/pose.jpg",
+  "imageAlt": {"zh": "AI Pose Gallery 中用于姿势合成的角色卡", "en": "Character sheets for pose generation in AI Pose Gallery"},
   "color": "#c3dcff",
   "order": 1,
   "featured": true
