@@ -13,4 +13,6 @@
 
 ## Cloudflare
 
-在 Workers Builds 中连接此仓库，项目名 anhao-app，生产分支 main。构建命令 `pnpm build`，部署命令 `pnpm exec wrangler deploy`。用 `pnpm exec wrangler deploy --dry-run` 本地检查配置。wrangler.jsonc 将 anhao.app 根域名设为自定义域名。实际发布前应确认对应 Cloudflare 账户有该域名权限，核对根域现有 DNS 记录。无需服务端渲染，未绑定其他子域名。
+Cloudflare Workers Builds 已配置生产触发器 `anhao.app production`，监听 [anhao/hello](https://github.com/anhao/hello) 的 `main` 分支。在仓库根目录执行 `pnpm build`，然后执行 `pnpm exec wrangler deploy`。Worker `anhao-app` 通过 `wrangler.jsonc` 将 `dist/` 发布到 [anhao.app](https://anhao.app/)，不绑定其他子域名。
+
+推送前可在构建后运行 `pnpm exec wrangler deploy --dry-run` 检查配置。推送后在 Cloudflare 控制台打开 `anhao-app` 的构建记录，核对提交哈希和部署结果，再检查[中文首页](https://anhao.app/)和[英文首页](https://anhao.app/en/)。如果没有新记录，请检查 Cloudflare 的 GitHub 应用是否有权访问此仓库，以及生产分支是否仍为 `main`。
