@@ -1,4 +1,5 @@
 ---
+import { localized } from "../product";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import Layout from "../components/Layout.astro";
 import Hero from "../components/Hero.astro";
@@ -71,14 +72,18 @@ const Content = post ? (await render(post)).Content : null;
       ) : (
         <h1>{work}</h1>
       )}
-      <div class="grid gap-x-6 gap-y-12 md:grid-cols-2">
+      <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 min-[57.5rem]:grid-cols-3">
         {products.map(({ id, data: p }) => {
           const guide = posts.find((entry) => entry.data.product?.id === id);
           return (
             <article class="product reveal">
-              <a href={p.url}>
+              <a href={localized(p.url, lang)}>
                 <div class="cover" style={{ "--tint": p.color }}>
-                  <img src={p.image} alt={p.imageAlt?.[lang] ?? p.title[lang]} decoding="async" />
+                  <img
+                    src={localized(p.image, lang)}
+                    alt={p.imageAlt?.[lang] ?? p.title[lang]}
+                    decoding="async"
+                  />
                   <span class="pointer">
                     <ArrowUpRight />
                   </span>
@@ -91,6 +96,11 @@ const Content = post ? (await render(post)).Content : null;
               {p.demo && (
                 <a class="demo" href={p.demo}>
                   {en ? "Try the demo" : "在线体验"} ↗
+                </a>
+              )}
+              {p.repository && (
+                <a class="demo" href={p.repository}>
+                  GitHub ↗
                 </a>
               )}
               {guide && (
@@ -152,8 +162,8 @@ const Content = post ? (await render(post)).Content : null;
           <Heading class="entry-title">{en ? "Hi, I’m anhao." : "你好，我是安好。"}</Heading>
           <p>
             {en
-              ? "I make tools for character design and video editing, and write about how to use them."
-              : "我做角色设计和视频剪辑相关的创作工具，也在这里写下它们的用法。"}
+              ? "I build tools for character design, video editing and saving media from X. I also write about how to use them."
+              : "我做了一些小工具，用来设计角色、剪辑视频和保存 X 上的素材，也在这里分享它们的用法。"}
           </p>
           <a href="https://github.com/anhao">GitHub ↗</a> · <a href={base + "rss.xml"}>RSS ↗</a>
         </div>

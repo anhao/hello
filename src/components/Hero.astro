@@ -1,4 +1,5 @@
 ---
+import { localized } from "../product";
 import { Box, Feather, Rss, CodeXml, PawPrint, Star, Sparkle, Heart } from "@lucide/astro";
 import type { CollectionEntry } from "astro:content";
 interface Props {
@@ -53,7 +54,7 @@ const { en, base, first, post } = Astro.props;
         {en ? "products" : "产品"}
         {first && (
           <span class="peek" aria-hidden="true">
-            <img src={first.data.image} loading="lazy" alt="" />
+            <img src={localized(first.data.image, en ? "en" : "zh")} loading="lazy" alt="" />
             {first.data.title[en ? "en" : "zh"]}
           </span>
         )}

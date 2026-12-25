@@ -441,6 +441,9 @@ h1 {
   line-height: 1.75;
   margin: 5px 0;
 }
+.product p {
+  text-wrap: balance;
+}
 .cover {
   position: relative;
   isolation: isolate;

@@ -1,0 +1,17 @@
+{
+  "title": { "zh": "X（推特）视频下载器", "en": "X Video Downloader" },
+  "description": {
+    "zh": "粘贴一条或多条 X 帖子链接，下载视频、GIF 和图片，无需登录。",
+    "en": "Paste one or more X post links to save videos, GIFs and photos. No sign-in required."
+  },
+  "url": { "zh": "https://x.anhao.app/zh", "en": "https://x.anhao.app/" },
+  "repository": "https://github.com/anhao/x-video-download",
+  "image": { "zh": "/x-video-zh.png", "en": "/x-video-en.png" },
+  "imageAlt": {
+    "zh": "X 视频下载器的批量链接输入框和解析按钮",
+    "en": "X Video Downloader with a field for multiple post links and a Parse button"
+  },
+  "color": "#c1e8df",
+  "order": 3,
+  "featured": true
+}

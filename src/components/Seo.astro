@@ -1,4 +1,5 @@
 ---
+import { localized } from "../product";
 import { getImage } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import duo from "../duo.png";
@@ -21,16 +22,20 @@ const brand = en ? "anhao" : "安好 anhao";
 const blogName = en ? "Blog" : "博客";
 const pages = {
   "": {
-    title: en ? "AI tools for character design and video editing" : "AI 角色设计与视频剪辑工具",
+    title: en
+      ? "AI character design, video editing and X downloads"
+      : "AI 角色创作、视频剪辑与 X 视频下载",
     description: en
-      ? "Explore anhao’s creative tools and tutorials. Compose character poses with AI Pose Gallery and edit narrated videos with ClipSay."
-      : "安好的个人网站，分享 AI 创作工具和使用教程。用 AI Pose Gallery 为角色换装、换姿势，用剪说 ClipSay 写影视解说词、配音和剪辑。",
+      ? "Explore anhao’s tools and guides for character design with AI Pose Gallery, video narration with ClipSay and saving media with X Video Downloader."
+      : "安好的个人网站，分享创作工具和使用教程。用 AI Pose Gallery 为角色换姿势，用剪说 ClipSay 制作影视解说，或用 X 视频下载器保存推文素材。",
   },
   "products/": {
-    title: en ? "AI Pose Gallery and ClipSay" : "创作工具｜AI 角色参考与合成工作台、剪说 ClipSay",
+    title: en
+      ? "AI Pose Gallery, ClipSay and X Video Downloader"
+      : "产品｜AI 角色参考与合成工作台、剪说、X 视频下载器",
     description: en
-      ? "Try AI Pose Gallery online, browse its source on GitHub or open ClipSay for desktop video narration. Find a guide for each tool."
-      : "体验 AI 角色参考与合成工作台，组合角色卡、服装与姿势，或用桌面工具剪说 ClipSay 分析剧情、制作解说视频。这里有项目地址和入门教程。",
+      ? "Try AI Pose Gallery for character poses, edit narrated videos in ClipSay or download videos, GIFs and photos from public X posts without signing in."
+      : "体验 AI 角色参考与合成工作台，用剪说 ClipSay 制作影视解说，或用 X（推特）视频下载器批量保存公开帖子中的视频、GIF 和图片，无需登录。",
   },
   "blog/": {
     title: en
@@ -41,12 +46,10 @@ const pages = {
       : "安好的创作笔记，记录 AI 角色设计和视频剪辑的具体做法，从用角色卡保持人物一致，到按配音节奏调整影视解说的切镜时机。",
   },
   "about/": {
-    title: en
-      ? "About the creator of AI Pose Gallery and ClipSay"
-      : "关于我｜AI Pose Gallery 和剪说的开发者",
+    title: en ? "About the developer" : "关于我｜创作工具开发者",
     description: en
-      ? "Meet anhao, the developer behind AI Pose Gallery and ClipSay. Explore the projects on GitHub and subscribe to the blog via RSS."
-      : "认识安好，AI 角色参考与合成工作台和剪说 ClipSay 的开发者。在 GitHub 查看我的项目，或通过 RSS 订阅创作笔记。",
+      ? "Meet anhao, the developer behind AI Pose Gallery, ClipSay and X Video Downloader. Explore the projects on GitHub and subscribe to the blog via RSS."
+      : "认识安好，AI 角色参考与合成工作台、剪说 ClipSay 和 X 视频下载器的开发者。在 GitHub 查看我的项目，或通过 RSS 订阅创作笔记。",
   },
 };
 const meta = post?.data ?? pages[path as keyof typeof pages];
@@ -54,7 +57,7 @@ const title = path ? meta.title + " · " + brand : brand + " · " + meta.title;
 const description = meta.description;
 const product = products.find((p) => p.id === post?.data.product?.id)?.data;
 const image = product
-  ? absolute(product.image)
+  ? absolute(localized(product.image, lang))
   : absolute((await getImage({ src: duo, width: 1200, format: "jpg", background: "#fffcf7" })).src);
 const imageAlt = product
   ? (product.imageAlt?.[lang] ?? product.title[lang])
@@ -97,8 +100,8 @@ const items =
   path === "products/"
     ? products.map(({ data }) => ({
         name: data.title[lang],
-        url: data.url,
-        image: absolute(data.image),
+        url: localized(data.url, lang),
+        image: absolute(localized(data.image, lang)),
       }))
     : posts.map((p) => ({
         name: p.data.title,

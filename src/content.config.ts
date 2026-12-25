@@ -9,8 +9,9 @@ export const collections = {
     schema: z.object({
       title: label,
       description: label,
-      url: z.url(),
-      image: z.string(),
+      url: z.union([z.url(), z.object({ zh: z.url(), en: z.url() })]),
+      repository: z.url().optional(),
+      image: z.union([z.string(), label]),
       imageAlt: label.optional(),
       color: z.string(),
       order: z.number(),
