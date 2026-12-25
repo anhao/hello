@@ -1,0 +1,173 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import Layout from "../components/Layout.astro";
+import Hero from "../components/Hero.astro";
+import { ArrowUpRight, ArrowRight, ArrowLeft } from "@lucide/astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("blog");
+  return ["zh", "en"].flatMap((lang) => {
+    const prefix = lang === "en" ? "en/" : "";
+    const pages = ["", "products", "blog", "about"].map((page) => ({
+      params: { path: (prefix + page).replace(/\/$/, "") || undefined },
+      props: { lang, page, paired: true },
+    }));
+    const articles = entries
+      .filter((e) => e.id.startsWith(lang + "/"))
+      .map((post) => {
+        const slug = post.id.slice(3);
+        const paired = entries.some((e) => e.id === (lang === "zh" ? "en/" : "zh/") + slug);
+        return {
+          params: { path: prefix + "blog/" + slug },
+          props: { lang, page: "blog/" + slug, post, paired },
+        };
+      });
+    return [...pages, ...articles];
+  });
+}
+interface Props {
+  lang: "zh" | "en";
+  page: string;
+  post?: CollectionEntry<"blog">;
+  paired: boolean;
+}
+const { lang, page, post, paired } = Astro.props;
+const en = lang === "en",
+  base = en ? "/en/" : "/",
+  home = !page;
+const products = (await getCollection("products"))
+  .filter((p) => !home || p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection("blog"))
+  .filter((p) => p.id.startsWith(lang + "/"))
+  .sort((a, b) => b.data.order - a.data.order);
+const about = en ? "About" : "关于我",
+  work = en ? "Products" : "产品",
+  writing = en ? "Blog" : "博客";
+const title =
+  post?.data.title ||
+  (home
+    ? en
+      ? "Products & writing"
+      : "产品与博客"
+    : page === "products"
+      ? work
+      : page === "blog"
+        ? writing
+        : about);
+const desc =
+  post?.data.description ||
+  (en
+    ? "Creative tools and notes from anhao, with a cat by his side."
+    : "安好的个人网站，分享 AI 创作工具、产品使用笔记和我的猫。");
+const Content = post ? (await render(post)).Content : null;
+---
+
+<Layout {en} {paired} {title} {desc} path={page ? page + "/" : ""}>
+  {home && <Hero {en} {base} first={products[0]} post={posts[0]} />}
+  {(home || page === "products") && (
+    <section class="block-section">
+      {home ? (
+        <div class="section-head">
+          <h2>
+            <small>01</small>
+            {en ? "Selected products" : "精选产品"}
+          </h2>
+          <a href={base + "products/"}>
+            {en ? "All products" : "全部产品"} <ArrowUpRight size={18} />
+          </a>
+        </div>
+      ) : (
+        <h1>{work}</h1>
+      )}
+      <div class="grid gap-x-6 gap-y-12 md:grid-cols-2">
+        {products.map(({ data: p }) => (
+          <article class="product reveal">
+            <a href={p.url}>
+              <div class="cover" style={{ "--tint": p.color }}>
+                <img src={p.image} alt="" width="1360" height="880" />
+                <span class="pointer">
+                  <ArrowUpRight />
+                </span>
+              </div>
+              <h3>
+                {p.title[lang]} <ArrowUpRight size={17} />
+              </h3>
+            </a>
+            <p>{p.description[lang]}</p>
+            {p.demo && (
+              <a class="demo" href={p.demo}>
+                {en ? "Try the demo" : "在线体验"} ↗
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+  {(home || page === "blog") && (
+    <section class="block-section">
+      {home ? (
+        <div class="section-head">
+          <h2>
+            <small>02</small>
+            {en ? "Recent writing" : "最近文章"}
+          </h2>
+          <a href={base + "blog/"}>
+            {en ? "All posts" : "全部文章"} <ArrowUpRight size={18} />
+          </a>
+        </div>
+      ) : (
+        <h1>{writing}</h1>
+      )}
+      {posts.slice(0, home ? 4 : undefined).map((p, i) => (
+        <a class="post reveal" href={base + "blog/" + p.id.slice(3) + "/"}>
+          <small>{String(i + 1).padStart(2, "0")}</small>
+          <div>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+          </div>
+          <ArrowRight size={19} />
+        </a>
+      ))}
+    </section>
+  )}
+  {(home || page === "about") && (
+    <section class="block-section about">
+      {home ? (
+        <div class="section-head">
+          <h2>
+            <small>03</small>
+            {about}
+          </h2>
+          <a href={base + "about/"}>
+            {en ? "More" : "了解更多"} <ArrowUpRight size={18} />
+          </a>
+        </div>
+      ) : (
+        <h1>{about}</h1>
+      )}
+      <div class="bio flex items-center gap-6">
+        <span class="avatar"></span>
+        <div>
+          <h3>{en ? "Hi, I’m anhao." : "你好，我是安好。"}</h3>
+          <p>
+            {en
+              ? "I make tools for character design and video editing, and write about how to use them."
+              : "我做角色设计和视频剪辑相关的创作工具，也在这里写下它们的用法。"}
+          </p>
+          <a href="https://github.com/anhao">GitHub ↗</a> · <a href={base + "rss.xml"}>RSS ↗</a>
+        </div>
+      </div>
+    </section>
+  )}
+  {Content && post && (
+    <article class="reading">
+      <a href={base + "blog/"}>
+        <ArrowLeft size={16} /> {writing}
+      </a>
+      <h1>{post.data.title}</h1>
+      <Content />
+    </article>
+  )}
+</Layout>

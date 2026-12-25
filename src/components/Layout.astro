@@ -1,0 +1,85 @@
+---
+import { getImage } from "astro:assets";
+import duo from "../duo.png";
+import { Moon, Sun, ArrowUp } from "@lucide/astro";
+import "../styles/site.css";
+interface Props {
+  en: boolean;
+  title: string;
+  desc: string;
+  path: string;
+  paired: boolean;
+}
+const { en, title, desc, path, paired } = Astro.props;
+const base = en ? "/en/" : "/";
+const alt = (en ? "/" : "/en/") + (paired ? path : "blog/");
+const nav = [
+  ["products/", en ? "Products" : "产品"],
+  ["blog/", en ? "Blog" : "博客"],
+  ["about/", en ? "About" : "关于"],
+];
+const art = await getImage({ src: duo, width: 1280, format: "webp", quality: 88 });
+---
+
+<!doctype html>
+<html lang={en ? "en" : "zh-CN"}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {en?'anhao':'安好 anhao'}</title>
+    <meta name="description" content={desc} />
+    <link rel="icon" href="/a.svg" />
+    <link rel="canonical" href={new URL(base + path, Astro.site)} />
+    {paired && (
+      <>
+        <link rel="alternate" hreflang="zh-CN" href={new URL("/" + path, Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL("/en/" + path, Astro.site)} />
+      </>
+    )}
+    <link rel="alternate" type="application/rss+xml" title="anhao" href={base + "rss.xml"} />
+    <link rel="preload" as="image" href={art.src} />
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          "night",
+          localStorage.getItem("theme") === "night",
+        );
+      } catch {}
+    </script>
+  </head>
+  <body id="top" style={{ "--art": "url(" + art.src + ")" }}>
+    <header>
+      <div class="wrap flex items-center justify-between">
+        <a class="brand flex items-center" href={base}>
+          <span class="avatar"></span>安好 <i>anhao</i>
+        </a>
+        <nav class="flex items-center">
+          {nav.map(([url, name]) => (
+            <a aria-current={path.startsWith(url) ? "page" : undefined} href={base + url}>
+              {name}
+            </a>
+          ))}
+          <a class="lang" href={alt} lang={en ? "zh-CN" : "en"}>
+            {en ? "中文" : "EN"}
+          </a>
+          <button class="theme" aria-label={en ? "Night mode" : "夜间模式"}>
+            <Moon size={22} />
+            <Sun size={22} />
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap flex items-center justify-between">
+      <span>{en ? "Wishing you well." : "愿你一切安好。"}</span>
+      <a class="inline-flex items-center gap-2" href="#top">
+        © anhao <ArrowUp size={15} />
+      </a>
+    </footer>
+    <script>
+      import "../interactions";
+    </script>
+  </body>
+</html>

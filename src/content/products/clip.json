@@ -1,0 +1,12 @@
+{
+  "title": { "zh": "剪说 ClipSay", "en": "ClipSay" },
+  "description": {
+    "zh": "从剧情分析、解说文案到配音切镜，在桌面上完成影视解说。",
+    "en": "Turn a film into a narrated edit, from plot analysis to voiceover and cuts."
+  },
+  "url": "https://clipsay.anhao.app/",
+  "image": "/clip.webp",
+  "color": "#ffdbb7",
+  "order": 2,
+  "featured": true
+}

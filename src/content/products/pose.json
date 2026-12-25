@@ -1,0 +1,13 @@
+{
+  "title": { "zh": "AI 角色参考与合成工作台", "en": "AI Pose Gallery" },
+  "description": {
+    "zh": "从角色卡出发，搭配姿势和服装，生成新的角色画面。",
+    "en": "Combine character sheets, poses and outfits to create new scenes."
+  },
+  "url": "https://github.com/anhao/ai-pose-gallery-zh",
+  "demo": "https://ai-pose-gallery.anhao.app/",
+  "image": "/pose.jpg",
+  "color": "#c3dcff",
+  "order": 1,
+  "featured": true
+}
